@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Farmacia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <!-- LOGIN -->
+    <section id="loginView" class="auth-screen">
+      <div class="auth-layout">
+        <div class="brand-panel">
+          <div class="brand-badge">💊</div>
+          <h1>Sistema de Farmacia</h1>
+          <p>
+            Control profesional de inventario, ventas, clientes y facturación
+            imprimible desde un solo lugar.
+          </p>
+        </div>
+
+        <form class="auth-card" id="loginForm">
+          <h2>Iniciar sesión</h2>
+
+          <div class="field">
+            <label for="loginUser">Usuario</label>
+            <input
+              id="loginUser"
+              type="text"
+              placeholder="Escribe tu usuario"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="field">
+            <label for="loginPass">Contraseña</label>
+            <input
+              id="loginPass"
+              type="password"
+              placeholder="Escribe tu contraseña"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button class="btn primary" id="btnLogin" type="submit">Entrar</button>
+
+          <p class="switch-text">¿No tienes cuenta?</p>
+          <button class="btn secondary" id="btnGoRegister" type="button">
+            Registrarse
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- REGISTRO -->
+    <section id="registerView" class="auth-screen hidden">
+      <div class="auth-layout">
+        <div class="brand-panel">
+          <div class="brand-badge">🧾</div>
+          <h1>Crear cuenta</h1>
+          <p>
+            Regístrate para usar tu propio sistema con inventario, ventas,
+            clientes y facturas.
+          </p>
+        </div>
+
+        <form class="auth-card" id="registerForm">
+          <h2>Registro</h2>
+
+          <div class="field">
+            <label for="regUser">Usuario</label>
+            <input
+              id="regUser"
+              type="text"
+              placeholder="Nuevo usuario"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="field">
+            <label for="regPass">Contraseña</label>
+            <input
+              id="regPass"
+              type="password"
+              placeholder="Crea una contraseña"
+              autocomplete="new-password"
+            />
+          </div>
+
+          <button class="btn primary" id="btnRegister" type="submit">
+            Crear cuenta
+          </button>
+
+          <button class="btn secondary" id="btnGoLogin" type="button">
+            Volver
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="appView" class="app-shell hidden">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div class="topbar-icon">💊</div>
+          <div>
+            <h1>Sistema de Farmacia</h1>
+            <p id="welcomeText">Bienvenido</p>
+          </div>
+        </div>
+
+        <button class="btn danger small" id="btnLogout" type="button">
+          Cerrar sesión
+        </button>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-section="dashboard" type="button">
+          Dashboard
+        </button>
+        <button class="tab" data-section="inventario" type="button">
+          Inventario
+        </button>
+        <button class="tab" data-section="ventas" type="button">
+          Ventas
+        </button>
+        <button class="tab" data-section="clientes" type="button">
+          Clientes
+        </button>
+      </nav>
+
+      <div class="content">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="panel">
+          <div class="panel-header">
+            <h2>Dashboard</h2>
+            <p>Resumen general del sistema.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <span class="card-label">Medicamentos</span>
+              <strong id="totalMedicamentos">0</strong>
+            </article>
+
+            <article class="card">
+              <span class="card-label">Ventas</span>
+              <strong id="totalVentas">0</strong>
+            </article>
+
+            <article class="card">
+              <span class="card-label">Clientes</span>
+              <strong id="totalClientes">0</strong>
+            </article>
+
+            <article class="card warning">
+              <span class="card-label">Ingresos totales</span>
+              <strong id="dineroTotal">$0</strong>
+            </article>
+          </div>
+
+          <div class="grid-two">
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Últimas ventas</h3>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Factura</th>
+                      <th>Cliente</th>
+                      <th>Total</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ultimasVentas"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Historial de ingresos</h3>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Factura</th>
+                      <th>Monto</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaIngresos"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTARIO -->
+        <section id="inventario" class="panel hidden">
+          <div class="panel-header">
+            <h2>Inventario</h2>
+            <p>Agrega, revisa, edita y elimina medicamentos.</p>
+          </div>
+
+          <div class="toolbar">
+            <div class="field compact">
+              <label for="searchMedicine">Buscar medicamento</label>
+              <input id="searchMedicine" type="text" placeholder="Escribe un nombre..." />
+            </div>
+          </div>
+
+          <form class="form-card" id="medicineForm">
+            <div class="field">
+              <label for="medNombre">Nombre del medicamento</label>
+              <input id="medNombre" type="text" placeholder="Ej. Acetaminofén" />
+            </div>
+
+            <div class="field">
+              <label for="medPrecio">Precio</label>
+              <input id="medPrecio" type="number" min="0" step="1" placeholder="Ej. 2500" />
+            </div>
+
+            <div class="field">
+              <label for="medStock">Stock</label>
+              <input id="medStock" type="number" min="0" step="1" placeholder="Ej. 20" />
+            </div>
+
+            <div class="form-actions">
+              <button class="btn success" id="btnAddMedicine" type="submit">
+                Agregar medicamento
+              </button>
+              <button class="btn ghost hidden" id="btnCancelEdit" type="button">
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaInventario"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VENTAS -->
+        <section id="ventas" class="panel hidden">
+          <div class="panel-header">
+            <h2>Registrar venta</h2>
+            <p>Agrega varios productos al carrito, registra el cliente y genera la factura.</p>
+          </div>
+
+          <div class="sale-grid">
+            <div class="form-card">
+              <div class="section-block">
+                <h3 class="section-subtitle">Datos del cliente</h3>
+                <div class="field">
+                  <label for="clientName">Nombre del cliente</label>
+                  <input id="clientName" type="text" placeholder="Nombre completo del cliente" />
+                </div>
+
+                <div class="field">
+                  <label for="clientId">Número de identificación</label>
+                  <input id="clientId" type="text" placeholder="Documento o cédula" />
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h3 class="section-subtitle">Agregar productos al carrito</h3>
+
+                <div class="field">
+                  <label for="ventaMedicamento">Medicamento</label>
+                  <select id="ventaMedicamento"></select>
+                </div>
+
+                <div class="field">
+                  <label for="ventaCantidad">Cantidad</label>
+                  <input id="ventaCantidad" type="number" min="1" step="1" placeholder="Ej. 2" />
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn primary" id="btnAddToCart" type="button">
+                    Agregar al carrito
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Productos seleccionados</h3>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Cantidad</th>
+                      <th>Precio unitario</th>
+                      <th>Subtotal</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCarrito"></tbody>
+                </table>
+              </div>
+
+              <div class="cart-footer">
+                <div class="cart-total">
+                  <span>Total de la venta</span>
+                  <strong id="cartTotal">$0</strong>
+                </div>
+
+                <div class="actions">
+                  <button class="btn secondary" id="btnClearCart" type="button">
+                    Vaciar carrito
+                  </button>
+                  <button class="btn success" id="btnFinalizeSale" type="button">
+                    Registrar venta
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Historial de ventas y facturas</h3>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Factura</th>
+                    <th>Cliente</th>
+                    <th>Productos</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaVentas"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="clientes" class="panel hidden">
+          <div class="panel-header">
+            <h2>Clientes</h2>
+            <p>Consulta cuántas compras ha hecho cada cliente y qué compró en cada venta.</p>
+          </div>
+
+          <div class="toolbar">
+            <div class="field compact">
+              <label for="searchClient">Buscar cliente</label>
+              <input id="searchClient" type="text" placeholder="Nombre o documento..." />
+            </div>
+          </div>
+
+          <div class="client-grid">
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Listado de clientes</h3>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Identificación</th>
+                      <th>Compras</th>
+                      <th>Total gastado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaClientes"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Detalle del cliente</h3>
+              </div>
+
+              <div id="clientDetail" class="client-detail">
+                <p class="empty-helper">Selecciona un cliente para ver sus compras.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </main>
+
+  <script src="js.js"></script>
+</body>
+</html>
